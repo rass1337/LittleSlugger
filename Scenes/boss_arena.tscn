@@ -1,11 +1,17 @@
 [gd_scene format=4 uid="uid://bl8v00j6l147d"]
 
-[ext_resource type="Script" uid="uid://b85180x0sbdbd" path="res://Scripts/level_spawn.gd" id="1_jgc48"]
+[ext_resource type="Script" uid="uid://chba10fy4h178" path="res://Scripts/boss_arena.gd" id="1_uyc1d"]
 [ext_resource type="PackedScene" uid="uid://d30ewr0rryjhm" path="res://Scenes/mine.tscn" id="2_uyc1d"]
 [ext_resource type="PackedScene" uid="uid://ibp3xu6htpmh" path="res://Scenes/parallax.tscn" id="5_tn3t0"]
 [ext_resource type="Texture2D" uid="uid://b4j7bdef6di6q" path="res://environmentArt/TS_underwaterEnvironment.png" id="6_4pt5x"]
+[ext_resource type="PackedScene" uid="uid://ntalublbf6o5" path="res://Scenes/StoryScenes/Intro_Cutscene.tscn" id="7_41siu"]
 [ext_resource type="PackedScene" uid="uid://db5mtlclj2hnq" path="res://Scenes/boss.tscn" id="7_oh5xg"]
+[ext_resource type="Texture2D" uid="uid://q11k151mceps" path="res://Story/BossIntro1.png" id="8_w4pem"]
 [ext_resource type="PackedScene" uid="uid://k5nisxxmxoef" path="res://Scenes/player.tscn" id="9_s0c6b"]
+[ext_resource type="Texture2D" uid="uid://dajx1ku5q2wev" path="res://Story/BossIntro2.png" id="9_yuyb7"]
+[ext_resource type="Texture2D" uid="uid://dq68lf0jgjb14" path="res://Story/BossIntro3.png" id="10_h1vce"]
+[ext_resource type="Texture2D" uid="uid://cf7bttblm14ky" path="res://Story/BossHit.png" id="11_dmwkl"]
+[ext_resource type="Texture2D" uid="uid://b2p8bib11jeb" path="res://Story/DefeatCutscene3.png" id="12_aju7f"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iel4c"]
 texture = ExtResource("6_4pt5x")
@@ -168,8 +174,12 @@ texture = ExtResource("6_4pt5x")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_iel4c")
 
-[node name="LittleSlugger" type="Node2D" unique_id=419329215]
-script = ExtResource("1_jgc48")
+[node name="LittleSlugger" type="Node2D" unique_id=419329215 node_paths=PackedStringArray("boss", "intro_cutscene", "first_hit_cutscene", "defeat_cutscene")]
+script = ExtResource("1_uyc1d")
+boss = NodePath("Boss")
+intro_cutscene = NodePath("BossIntroCutscene")
+first_hit_cutscene = NodePath("BossFirstHitCutscene")
+defeat_cutscene = NodePath("BossDefeatCutscene")
 
 [node name="Mine5" parent="." unique_id=629394129 instance=ExtResource("2_uyc1d")]
 position = Vector2(851.00006, 524.0001)
@@ -215,5 +225,21 @@ visible = false
 [node name="Boss" parent="." unique_id=2010435696 instance=ExtResource("7_oh5xg")]
 position = Vector2(602, 415)
 extra_projectiles_per_hit = 1
+
+[node name="BossIntroCutscene" parent="." unique_id=1418919124 instance=ExtResource("7_41siu")]
+cutscene_id = "boss_intro"
+play_on_ready = false
+slide_textures = Array[Texture2D]([ExtResource("8_w4pem"), ExtResource("9_yuyb7"), ExtResource("10_h1vce")])
+
+[node name="BossFirstHitCutscene" parent="." unique_id=1939492601 instance=ExtResource("7_41siu")]
+cutscene_id = "boss_first_hit"
+play_on_ready = false
+slide_textures = Array[Texture2D]([ExtResource("11_dmwkl")])
+
+[node name="BossDefeatCutscene" parent="." unique_id=1802718870 instance=ExtResource("7_41siu")]
+cutscene_id = "boss_defeat"
+play_only_once = false
+play_on_ready = false
+slide_textures = Array[Texture2D]([ExtResource("12_aju7f")])
 
 [editable path="Player"]

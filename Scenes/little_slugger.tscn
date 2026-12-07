@@ -219,7 +219,7 @@ tile_set = SubResource("TileSet_x5c5l")
 
 [node name="caveDoor" parent="." unique_id=1980950613 node_paths=PackedStringArray("plankton_tracker") instance=ExtResource("6_7s26e")]
 position = Vector2(459, 554)
-plankton_needed = 1
+plankton_needed = 4
 boss_level_scene = ExtResource("8_uo0xg")
 plankton_tracker = NodePath("../GameManager")
 

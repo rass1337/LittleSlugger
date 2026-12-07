@@ -112,7 +112,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"impact",
-"speed": 12.0
+"speed": 16.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_x5c5l"]
@@ -129,6 +129,8 @@ speed = 120.0
 sprite_frames = SubResource("SpriteFrames_r60bl")
 animation = &"impact"
 autoplay = "fly"
+frame = 12
+frame_progress = 1.0
 
 [node name="Killzone" parent="." unique_id=837038506 instance=ExtResource("3_e1077")]
 

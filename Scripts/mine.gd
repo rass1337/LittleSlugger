@@ -13,6 +13,7 @@ var is_exploding = false
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 func _ready() -> void:
+	add_to_group("mines")
 	start_position = global_position
 	body_entered.connect(_on_body_entered)
 	sprite.play("idle")

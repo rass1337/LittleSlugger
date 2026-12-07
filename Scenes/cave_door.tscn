@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://drhhew3qccxtp" path="res://Story/DoorOpen.png" id="5_lyebc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hp3ng"]
-size = Vector2(141, 116.25)
+size = Vector2(122, 83.25)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2hjb7"]
 atlas = ExtResource("1_5udqt")
@@ -71,7 +71,7 @@ script = ExtResource("1_o0de6")
 [node name="DetectPlayer" type="Area2D" parent="." unique_id=1443364295]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectPlayer" unique_id=1619943147]
-position = Vector2(-5.5, 70.875)
+position = Vector2(1, 48)
 shape = SubResource("RectangleShape2D_hp3ng")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=825909468]

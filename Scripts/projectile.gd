@@ -11,7 +11,9 @@ var is_impacting = false
 @onready var killzone: Area2D = $Killzone
 
 func _ready() -> void:
+	add_to_group("projectiles")
 	wall_detector.body_entered.connect(_on_wall_detector_body_entered)
+	wall_detector.area_entered.connect(_on_wall_detector_area_entered)
 	sprite.play("fly")
 
 func _physics_process(delta: float) -> void:
@@ -26,6 +28,11 @@ func _on_wall_detector_body_entered(body: Node) -> void:
 	if is_impacting or body.is_in_group("boss"):
 		return
 	_impact(body.is_in_group("player"))
+	
+func _on_wall_detector_area_entered(area: Area2D) -> void:
+	if is_impacting or not area.is_in_group("mines"):
+		return
+	_impact(false)
 
 func _impact(hit_player: bool) -> void:
 	is_impacting = true
