@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dt82xaapyss7x"]
+
+[ext_resource type="Texture2D" uid="uid://1ob4hujxb7a4" path="res://environmentArt/Cave.png" id="1_5udqt"]
+[ext_resource type="Script" uid="uid://bhodsywidc2ai" path="res://Scripts/cave_door.gd" id="1_o0de6"]
+[ext_resource type="PackedScene" uid="uid://ntalublbf6o5" path="res://Scenes/StoryScenes/Intro_Cutscene.tscn" id="3_vpq4m"]
+[ext_resource type="Texture2D" uid="uid://bte3q6se7mrhv" path="res://Story/NotEnoughPlankton.png" id="4_du66n"]
+[ext_resource type="Texture2D" uid="uid://drhhew3qccxtp" path="res://Story/DoorOpen.png" id="5_lyebc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hp3ng"]
+size = Vector2(141, 116.25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hjb7"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tucpk"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_17w36"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o0de6"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpq4m"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_du66n"]
+atlas = ExtResource("1_5udqt")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x5c5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hjb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tucpk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_17w36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o0de6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpq4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_du66n")
+}],
+"loop": 0,
+"name": &"closedOpen",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hp3ng"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4w2wk"]
+size = Vector2(26, 32)
+
+[node name="caveDoor" type="Node2D" unique_id=209397861]
+script = ExtResource("1_o0de6")
+
+[node name="DetectPlayer" type="Area2D" parent="." unique_id=1443364295]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectPlayer" unique_id=1619943147]
+position = Vector2(-5.5, 70.875)
+shape = SubResource("RectangleShape2D_hp3ng")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=825909468]
+sprite_frames = SubResource("SpriteFrames_x5c5l")
+animation = &"closedOpen"
+
+[node name="Block" type="StaticBody2D" parent="." unique_id=760791149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Block" unique_id=232209062]
+shape = SubResource("CircleShape2D_hp3ng")
+
+[node name="LockedMessage" parent="." unique_id=1418919124 instance=ExtResource("3_vpq4m")]
+cutscene_id = "door_locked"
+play_on_ready = false
+slide_textures = Array[Texture2D]([ExtResource("4_du66n")])
+
+[node name="EnoughPlanktonMessage" parent="." unique_id=283465893 instance=ExtResource("3_vpq4m")]
+cutscene_id = "enough_plankton"
+play_on_ready = false
+slide_textures = Array[Texture2D]([ExtResource("5_lyebc")])
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1969605189]
+position = Vector2(0, 98)
+
+[node name="EnterZone" type="Area2D" parent="." unique_id=1387774344]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnterZone" unique_id=380055344]
+position = Vector2(0, 17)
+shape = SubResource("RectangleShape2D_4w2wk")

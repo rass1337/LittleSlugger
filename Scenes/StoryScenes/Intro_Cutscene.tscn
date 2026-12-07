@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ntalublbf6o5"]
 
-[ext_resource type="Script" uid="uid://bua3ry4lg2d4e" path="res://Scripts/intro_cutscene.gd" id="1_alvie"]
+[ext_resource type="Script" uid="uid://bua3ry4lg2d4e" path="res://Scripts/cutscene_system.gd" id="1_alvie"]
 [ext_resource type="Texture2D" uid="uid://db4c64a88cu1d" path="res://Story/Intro/Intro_1.png" id="2_alvie"]
 [ext_resource type="Texture2D" uid="uid://cab2pcabk5q1l" path="res://Story/Intro/Intro_2.png" id="3_05u7t"]
 [ext_resource type="Texture2D" uid="uid://c0hdcva35sau6" path="res://Story/Intro/Intro_3.png" id="4_523sl"]
@@ -17,9 +17,12 @@
 [node name="Intro_Cutscene" type="CanvasLayer" unique_id=1418919124]
 layer = 10
 script = ExtResource("1_alvie")
-imgs = Array[Texture2D]([ExtResource("2_alvie"), ExtResource("3_05u7t"), ExtResource("4_523sl"), ExtResource("5_fok4r"), ExtResource("6_bgpr7"), ExtResource("7_u6od6"), ExtResource("8_iwo27"), ExtResource("9_ao7xx"), ExtResource("10_mcs21"), ExtResource("11_mi8nl"), ExtResource("12_yvxp3"), ExtResource("13_co6rn")])
+cutscene_id = "intro"
+play_only_once = true
+play_on_ready = true
+slide_textures = Array[Texture2D]([ExtResource("2_alvie"), ExtResource("3_05u7t"), ExtResource("4_523sl"), ExtResource("5_fok4r"), ExtResource("6_bgpr7"), ExtResource("7_u6od6"), ExtResource("8_iwo27"), ExtResource("9_ao7xx"), ExtResource("10_mcs21"), ExtResource("11_mi8nl"), ExtResource("12_yvxp3"), ExtResource("13_co6rn")])
 
-[node name="img" type="TextureRect" parent="." unique_id=1067585296]
+[node name="SlideDisplay" type="TextureRect" parent="." unique_id=1067585296]
 texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,3 +30,17 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1117283211]
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+bbcode_enabled = true
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1995647567]
+offset_left = 211.0
+offset_top = 414.0
+offset_right = 508.0
+offset_bottom = 497.0
+mouse_filter = 2
+bbcode_enabled = true

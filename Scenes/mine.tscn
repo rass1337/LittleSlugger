@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://d30ewr0rryjhm"]
+
+[ext_resource type="Script" uid="uid://c35ha7xgwe75x" path="res://Scripts/mine.gd" id="1_mygvu"]
+[ext_resource type="Texture2D" uid="uid://v4hb6nm60igs" path="res://CharacterArt/TS_Mine.png" id="1_qoe3o"]
+[ext_resource type="PackedScene" uid="uid://buf8gg2gxqh3j" path="res://Scenes/killzone.tscn" id="3_o84ae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mygvu"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o84ae"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7v0m"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4ev7"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67vfl"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5v03d"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwb7k"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_03py2"]
+atlas = ExtResource("1_qoe3o")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x5c5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mygvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o84ae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i7v0m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4ev7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67vfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5v03d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwb7k")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_03py2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x5c5l"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddkw0"]
+radius = 23.0
+
+[node name="Mine" type="Area2D" unique_id=629394129]
+script = ExtResource("1_mygvu")
+seconds_per_trip = 10.0
+bob_speed = 1.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1103766983]
+sprite_frames = SubResource("SpriteFrames_x5c5l")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=763314041]
+position = Vector2(-2, -5)
+shape = SubResource("CircleShape2D_x5c5l")
+
+[node name="Killzone" parent="." unique_id=837038506 instance=ExtResource("3_o84ae")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=996225538]
+position = Vector2(-2, -5)
+shape = SubResource("CircleShape2D_ddkw0")
+
+[editable path="Killzone"]

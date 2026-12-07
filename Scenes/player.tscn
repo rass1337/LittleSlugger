@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://k5nisxxmxoef"]
+
+[ext_resource type="PackedScene" uid="uid://c2h4f8nydyu13" path="res://Scenes/slug_player.tscn" id="1_cvnsp"]
+[ext_resource type="PackedScene" uid="uid://cpm1ftdehfu6t" path="res://Scenes/causticsLight.tscn" id="2_6t5aa"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_nausy"]
+noise_type = 0
+frequency = 0.028
+
+[node name="Player" type="Node2D" unique_id=2103824444]
+
+[node name="slug_player" parent="." unique_id=1789177960 instance=ExtResource("1_cvnsp")]
+light_mask = 2
+z_index = 1
+position = Vector2(608, 689)
+motion_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="slug_player" unique_id=726865601]
+position = Vector2(-5, 21)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 60.0
+rotation_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="PointLight2D2" parent="." unique_id=498360917 node_paths=PackedStringArray("player") instance=ExtResource("2_6t5aa")]
+position = Vector2(662.5, 707)
+scale = Vector2(1.3930001, 1.016)
+player = NodePath("../slug_player")
+noise = SubResource("FastNoiseLite_nausy")

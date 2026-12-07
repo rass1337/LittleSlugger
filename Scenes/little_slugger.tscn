@@ -1,14 +1,16 @@
 [gd_scene format=4 uid="uid://d06ccawegxh8f"]
 
 [ext_resource type="Script" uid="uid://bomqjao65txw" path="res://Scripts/game_manager.gd" id="1_acq7a"]
-[ext_resource type="PackedScene" uid="uid://c2h4f8nydyu13" path="res://Scenes/slug_player.tscn" id="1_cx1s8"]
-[ext_resource type="PackedScene" uid="uid://cpm1ftdehfu6t" path="res://Scenes/causticsLight.tscn" id="1_jniv7"]
 [ext_resource type="PackedScene" uid="uid://ibp3xu6htpmh" path="res://Scenes/parallax.tscn" id="1_kirff"]
 [ext_resource type="FontFile" uid="uid://m2kfr6is2j7" path="res://environmentArt/PixelOperator-Bold.ttf" id="1_n6u10"]
+[ext_resource type="Script" uid="uid://b85180x0sbdbd" path="res://Scripts/level_spawn.gd" id="1_uo0xg"]
 [ext_resource type="PackedScene" uid="uid://ntalublbf6o5" path="res://Scenes/StoryScenes/Intro_Cutscene.tscn" id="1_xeo02"]
 [ext_resource type="Texture2D" uid="uid://b4j7bdef6di6q" path="res://environmentArt/TS_underwaterEnvironment.png" id="2_iel4c"]
 [ext_resource type="PackedScene" uid="uid://bdvq0rd8kqxhk" path="res://Scenes/plankton.tscn" id="5_nausy"]
+[ext_resource type="PackedScene" uid="uid://dt82xaapyss7x" path="res://Scenes/cave_door.tscn" id="6_7s26e"]
 [ext_resource type="PackedScene" uid="uid://6w85gtuakipv" path="res://Scenes/manOwar.tscn" id="6_stkqt"]
+[ext_resource type="PackedScene" uid="uid://bl8v00j6l147d" path="res://Scenes/boss_arena.tscn" id="8_uo0xg"]
+[ext_resource type="PackedScene" uid="uid://k5nisxxmxoef" path="res://Scenes/player.tscn" id="9_7s26e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iel4c"]
 texture = ExtResource("2_iel4c")
@@ -102,19 +104,79 @@ texture = ExtResource("2_iel4c")
 6:3/0 = 0
 6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 1.0900526, 1.9819136, 1.8828182, 1.3873396, 8, 8, 8)
 6:3/0/physics_layer_0/polygon_1/points = PackedVector2Array(-8, -8, -8, 1.7837238, -0.3963833, 2.0810108, 0.099095345, -8)
+1:10/0 = 0
+1:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -2.2792006, -8.819518, -2.4773922)
+1:9/0 = 0
+1:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.6484547, 8, -5.6484547, 8, 8, -8, 8)
+0:9/0 = 0
+0:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.1710625, -2.3782969, 8, -6.4412203, 8, 8, -3.4683504, 8)
+0:10/0 = 0
+0:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.963828, -8, 8, -8, 8, 8, -4.0629244, 8)
+0:11/0 = 0
+0:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.4683504, -8, 8, -8, 8, 8, -3.369254, 8)
+1:12/0 = 0
+1:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.7656364, 8, -4.0629234, 8, -8, 8, 8, -8, 8)
+2:12/0 = 0
+2:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.558402, 8, -4.6574974, 8, 8, -8, 8)
+3:12/0 = 0
+3:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -3.4683495, 8, -3.4683495, 8, 8, -8, 8)
+4:12/0 = 0
+4:12/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.7565937, 8, -4.3602104, 8, 8, -8, 8)
+5:11/0 = 0
+5:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 4.162019, -8, 4.162019, 8, -8, 8)
+5:10/0 = 0
+5:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 3.8647318, -8, 4.558402, 8, -8, 8)
+5:9/0 = 0
+5:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 2.7746801, -3.963828, 3.666541, 8, -8, 8)
+4:9/0 = 0
+4:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.9457417, 8, -6.2430286, 8, 8, -8, 8)
+3:9/0 = 0
+3:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.855689, 8, -5.0538807, 8, 8, -8, 8)
+2:9/0 = 0
+2:9/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.3511677, 8, -5.3511677, 8, 8, -8, 8)
+2:10/0 = 0
+2:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -0.89186096, -8, -1.5855312)
+3:10/0 = 0
+3:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -1.189148, -8, -0.99095726)
+4:10/0 = 0
+4:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -1.189148, -8, -1.5855312)
+7:10/0 = 0
+7:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-2.9728718, -3.2701578, 8, -4.855689, 8, 8, -6.738508, 8)
+8:10/0 = 0
+8:10/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -5.2520723, 3.7656355, -2.7746792, 6.8376036, 8, -8, 8)
+8:11/0 = 0
+8:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 4.3602114, -8, 1.8828173, 3.2701588, -8, 5.5493603)
+7:11/0 = 0
+7:11/0/physics_layer_0/polygon_0/points = PackedVector2Array(-3.963828, -8, 8, -8, 8, 4.4593067, -1.6846275, 3.3692532)
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+11:10/0 = 0
+10:11/0 = 0
+11:11/0 = 0
+12:11/0 = 0
+14:9/0 = 0
+14:10/0 = 0
+14:11/0 = 0
+17:10/0 = 0
+16:10/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+17:8/0 = 0
+16:8/0 = 0
+16:7/0 = 0
+17:7/0 = 0
+18:7/0 = 0
+19:7/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_x5c5l"]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_iel4c")
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_nausy"]
-noise_type = 0
-frequency = 0.028
-
 [node name="LittleSlugger" type="Node2D" unique_id=419329215]
+script = ExtResource("1_uo0xg")
 
-[node name="Intro_Cutscene" parent="." unique_id=1418919124 node_paths=PackedStringArray("player") instance=ExtResource("1_xeo02")]
-player = NodePath("../Player/slug_player")
+[node name="Intro_Cutscene" parent="." unique_id=1418919124 instance=ExtResource("1_xeo02")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1856883757]
 
@@ -155,6 +217,12 @@ tile_set = SubResource("TileSet_x5c5l")
 
 [node name="TileMapLayerForeground" type="TileMapLayer" parent="." unique_id=274547064]
 
+[node name="caveDoor" parent="." unique_id=1980950613 node_paths=PackedStringArray("plankton_tracker") instance=ExtResource("6_7s26e")]
+position = Vector2(459, 554)
+plankton_needed = 1
+boss_level_scene = ExtResource("8_uo0xg")
+plankton_tracker = NodePath("../GameManager")
+
 [node name="Jellies" type="Node2D" parent="." unique_id=1471907720]
 
 [node name="manOwar_chase2" parent="Jellies" unique_id=1966524936 instance=ExtResource("6_stkqt")]
@@ -172,28 +240,7 @@ position = Vector2(-56, 821)
 [node name="manOwar_chase6" parent="Jellies" unique_id=390776912 instance=ExtResource("6_stkqt")]
 position = Vector2(1536, 874)
 
-[node name="Player" type="Node2D" parent="." unique_id=971204015]
-
-[node name="slug_player" parent="Player" unique_id=1789177960 instance=ExtResource("1_cx1s8")]
-light_mask = 2
-z_index = 1
-position = Vector2(608, 689)
-motion_mode = 1
-
-[node name="Camera2D" type="Camera2D" parent="Player/slug_player" unique_id=1791812906]
-position = Vector2(-5, 21)
-process_callback = 0
-position_smoothing_enabled = true
-position_smoothing_speed = 60.0
-rotation_smoothing_enabled = true
-drag_horizontal_enabled = true
-drag_vertical_enabled = true
-
-[node name="PointLight2D2" parent="Player" unique_id=1667440080 node_paths=PackedStringArray("player") instance=ExtResource("1_jniv7")]
-position = Vector2(662.5, 707)
-scale = Vector2(1.3930001, 1.016)
-player = NodePath("../slug_player")
-noise = SubResource("FastNoiseLite_nausy")
+[node name="Player" parent="." unique_id=2103824444 instance=ExtResource("9_7s26e")]
 
 [node name="Plankton" type="Node2D" parent="." unique_id=1516849648]
 

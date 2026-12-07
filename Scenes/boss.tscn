@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://db5mtlclj2hnq"]
+
+[ext_resource type="Script" uid="uid://bt0ysqnhdiweo" path="res://Scripts/boss.gd" id="1_cxrok"]
+[ext_resource type="PackedScene" uid="uid://dqgev313sv532" path="res://Scenes/projectile.tscn" id="2_n725y"]
+[ext_resource type="Texture2D" uid="uid://cw7opnpstyim4" path="res://CharacterArt/TS_JellyBoss.png" id="2_ukjjc"]
+[ext_resource type="PackedScene" uid="uid://buf8gg2gxqh3j" path="res://Scenes/killzone.tscn" id="3_n725y"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh6p8"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtle2"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yq25j"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odcco"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q76ad"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nuv35"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 640, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lel8w"]
+atlas = ExtResource("2_ukjjc")
+region = Rect2(0, 768, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x5c5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh6p8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtle2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yq25j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odcco")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q76ad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nuv35")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lel8w")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x5c5l"]
+radius = 22.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ddkw0"]
+radius = 24.020824
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r60bl"]
+radius = 125.035995
+
+[node name="Boss" type="CharacterBody2D" unique_id=2010435696]
+position = Vector2(239, 143)
+script = ExtResource("1_cxrok")
+projectile_scene = ExtResource("2_n725y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1679997508]
+sprite_frames = SubResource("SpriteFrames_x5c5l")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=385595069]
+position = Vector2(-3, -8)
+shape = SubResource("CircleShape2D_x5c5l")
+
+[node name="Killzone" parent="." unique_id=837038506 instance=ExtResource("3_n725y")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=15690805]
+position = Vector2(-3, -8)
+shape = SubResource("CircleShape2D_ddkw0")
+
+[node name="DetectRadius" type="Area2D" parent="." unique_id=1678018711]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectRadius" unique_id=1610319947]
+shape = SubResource("CircleShape2D_r60bl")
+
+[editable path="Killzone"]
